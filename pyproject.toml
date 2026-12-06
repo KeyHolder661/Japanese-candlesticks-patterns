@@ -1,0 +1,31 @@
+[project]
+name = "japanese-candlesticks-project"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Kirill Aglov", email = "agloff_kirill@yandex.ru" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "alpha-vantage>=3.0.0",
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "mplfinance>=0.12.10b0",
+    "python-dotenv>=1.2.4",
+    "ta-lib>=0.8.3.post1",
+    "twelvedata>=1.4.0",
+    "yfinance>=1.8.0",
+]
+
+[project.scripts]
+japanese-candlesticks-project = "japanese_candlesticks_project:main"
+
+[build-system]
+requires = ["uv_build>=0.12.6,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.6",
+]

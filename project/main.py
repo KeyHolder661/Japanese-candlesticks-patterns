@@ -1,6 +1,12 @@
 import os
+
+from candles import (
+    detect_candlestick_patterns,
+    download_data,
+    filter_patterns,
+    plot_candlestick_chart,
+)
 from dotenv import load_dotenv
-from candles import download_data, detect_candlestick_patterns, plot_candlestick_chart, filter_patterns
 
 
 def main():
@@ -14,8 +20,6 @@ def main():
     API_KEY_TWELVEDATA = os.getenv("API_KEY_TWELVEDATA")
 
     tickers = ['SPY', 'QQQ', 'OXY', 'ARM', 'CMG']
-    start_date = '2024-09-01'
-    end_date = '2024-10-20'
     with open(OUTPUT_DIR / 'results.csv', 'w') as f:
         for ticker in tickers:
             df = download_data(ticker, API_KEY_TWELVEDATA)

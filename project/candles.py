@@ -1,7 +1,10 @@
-import pandas as pd
-import talib
+from pathlib import Path
+
 import mplfinance as mpf
+import talib
 from twelvedata import TDClient
+
+OUTPUT_DIR = Path(__file__).parent / "outputs"
 
 def download_data(ticker, mykey):
     td = TDClient(apikey=mykey)
@@ -13,8 +16,8 @@ def download_data(ticker, mykey):
     data = data.dropna()
     return data
 
-def detect_candlestick_patterns(df):
 
+def detect_candlestick_patterns(df):
     if len(df) < 5:
         print('Not enough data to detect candlestick patterns')
         return df
@@ -42,6 +45,7 @@ def detect_candlestick_patterns(df):
         df[pattern_name] = pattern
     return df
 
+
 def filter_patterns(df):
     detected_patterns = df[(df['Engulfing'] != 0) |
                            (df['Morning Star'] != 0) |
@@ -52,7 +56,11 @@ def filter_patterns(df):
                            (df['Rising Three Methods'] != 0)]
     return detected_patterns
 
-def plot_candlestick_chart(df, ticker):
+
+def plot_candlestick_chart(df, ticker, output_dir=OUTPUT_DIR):
+    df = df.copy()
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
     # Calculate pivot point, support, and resistance levels
     df['Pivot Point'] = (df['high'].shift(1) + df['low'].shift(1) + df['close'].shift(1)) / 3
     df['Support 1'] = (2 * df['Pivot Point']) - df['high'].shift(1)
@@ -77,5 +85,5 @@ def plot_candlestick_chart(df, ticker):
         ylabel='Price',
         volume=True,
         figsize=(16, 9),
-        savefig={"fname": f"outputs/{ticker}.png", "dpi": 150, "bbox_inches": "tight"},
+        savefig = {"fname": output_dir / f"{ticker}.png", "dpi": 150, "bbox_inches": "tight"},
     )

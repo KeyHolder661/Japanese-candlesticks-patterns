@@ -1,18 +1,16 @@
-from twelvedata import TDClient
-import pandas as pd
-import talib
-import matplotlib.pyplot as plt
-import mplfinance as mpf
-import os
-from dotenv import load_dotenv
 import logging
+import os
+
+import mplfinance as mpf
+import talib
+from dotenv import load_dotenv
+from twelvedata import TDClient
 
 logger = logging.getLogger(__name__)
 load_dotenv()
 API_KEY_TWELVEDATA=os.getenv("API_KEY_TWELVEDATA")
 
 def download_data(ticker):
-    api_key = API_KEY_TWELVEDATA
     td = TDClient(apikey=API_KEY_TWELVEDATA)
 
     data = td.time_series(
@@ -94,7 +92,7 @@ def plot_candlestick_chart(df, ticker):
         ylabel='Price',
         volume=True,
         figsize=(16, 9),
-        savefig=dict(fname=f"outputs/{ticker}.png", dpi=150, bbox_inches="tight"),
+        savefig={"fname": f"outputs/{ticker}.png", "dpi": 150, "bbox_inches": "tight"},
     )
 
 

@@ -4,7 +4,8 @@ Finds classic Japanese candlestick patterns in daily stock data and draws annota
 
 A small hobby project, meant as supplementary material for anyone learning to spot candlestick patterns.
 
-![Example chart](assets/ARM.png)
+<img width="1844" height="1258" alt="image" src="https://github.com/user-attachments/assets/dad1ac68-0fb8-4dad-a2e6-75f9e2e873a4" />
+
 
 ## What it does
 
